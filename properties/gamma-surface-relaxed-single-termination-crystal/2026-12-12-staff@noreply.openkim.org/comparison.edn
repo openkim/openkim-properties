@@ -1,0 +1,23 @@
+{
+    "property" {
+        "property-id" "tag:staff@noreply.openkim.org,2026-12-12:property/gamma-surface-relaxed-single-termination-crystal"
+        "display-name" "The relaxed gamma surface created by rigid slip of a crystal on a specified plane with only one possible termination, evaluated at zero temperature and a given pressure"
+    },
+
+    "comparison-keys" [
+        {"key" "a", "units" "angstrom", "display-name" "a lattice constant"}
+        {"key" "parameter-values", "display-name" "Crystal prototype parameter values", "labels" "parameter-names"}
+        {"key" "slip-fraction-dir1", "display-name" "Shift fraction in 'slip-direction-1'"}
+        {"key" "slip-fraction-dir2", "display-name" "Shift fraction in 'slip-direction-2'"}
+        {"key" "gamma-surface", "units" "eV/angstrom^2", "display-name" "Gamma surface enthalpy"}
+    ],
+
+    "match-keys" [
+        {"key" "slip-direction-1", "display-name" "The first crystallographic direction defining the slip plane"}
+        {"key" "slip-direction-2", "display-name" "The second crystallographic direction defining the slip plane"}
+        {"key" "prototype-label", "display-name" "Crystal prototype label"}
+        {"key" "short-name", "display-name" "Crystal structure", "match-requirement" "optional"}
+        {"key" "stoichiometric-species", "display-name" "Stoichiometric species"}
+        {"key" "cell-cauchy-stress", "units" "GPa", "display-name" "The [xx,yy,zz,yz,xz,xy] components of the prescribed symmetric Cauchy stress tensor"}
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "property" {
+        "property-id" "tag:staff@noreply.openkim.org,2026-12-12:property/unstable-stacking-fault-relaxed-enthalpy-fcc-crystal"
+        "display-name" "Relaxed unstable stacking enthalpy for a monoatomic fcc crystal at zero temperature and a given pressure"
+    },
+
+    "comparison-keys" [
+        {"key" "a", "units" "angstrom", "display-name" "a lattice constant"}
+        {"key" "unstable-stacking-enthalpy", "units" "eV/angstrom^2", "display-name" "Unstable stacking enthalpy"}
+        {"key" "unstable-slip-fraction", "display-name" "Unstable slip fraction"}
+    ],
+
+    "match-keys" [
+        {"key" "stoichiometric-species", "display-name" "Stoichiometric species"}
+        {"key" "cell-cauchy-stress", "units" "GPa", "display-name" "The [xx,yy,zz,yz,xz,xy] components of the prescribed symmetric Cauchy stress tensor"}
+    ]
+}

@@ -1,0 +1,112 @@
+{
+   "property-id" "tag:staff@noreply.openkim.org,2026-12-12:property/unstable-twinning-fault-relaxed-enthalpy-fcc-crystal"
+
+   "property-title" "Relaxed unstable twinning enthalpy for a monoatomic fcc crystal at zero temperature and a given pressure"
+
+   "property-description" "The relaxed unstable twinning enthalpy (UTE) for a monoatomic fcc crystal at zero temperature and a specified hydrostatic pressure (expressed as a hydrostatic stress state in the cell-cauchy-stress field). The UTE corresponds to the enthalpy barrier for rigidly slipping one part of an infinite crystal on a {111} plane adjacent to a preexisting intrinsic stacking fault relative to the other part along a <112> direction (fcc partial dislocation direction). The location of the barrier along the slip path is also given. When computed, relaxation of the atomic coordinates is performed in the direction perpendicular to the fault plane. This includes the relaxation of the simulation box size subject to the specified pressure in the direction normal to the fault, while the periodicity in the fault plane is fixed at the periodicity of the bulk crystal at the specified pressure.\n\n
+   When performing a microscopic simulation, enthalpy per area should be evaluated as U/Axy + pzz*Lz, where U is the potential energy, Axy is the area of the system in the fault plane, Lz is the length of the system normal to the fault plane, and pzz is the pressure, which is only imposed in the direction normal to the fault plane due to the periodicity of the simulation box being fixed in the fault plane. Differences in this quantity are consistent with differences in the usual enthalpy U+pV when the latter is applied to the macroscopic system being modeled, due to the half-spaces of pristine bulk surrounding the fault preventing any deformation in directions parallel to the fault plane. The structure of the FCC crystal is expressed as an AFLOW prototype label and its corresponding free parameters."
+
+  "unstable-twinning-enthalpy" {
+    "type"         "float"
+    "has-unit"     true
+    "extent"       []
+    "required"     true
+    "description"  "Relaxed unstable twinning enthalpy per area in the fault plane due to a relaxed intrinsic stacking fault w.r.t. a pristine bulk at the specified pressure."
+  }
+
+  "unstable-slip-fraction" {
+    "type"         "float"
+    "has-unit"     false
+    "extent"       []
+    "required"     false
+    "description"  "The relative displacement in the 1/6<112> direction between the two crystal parts where the enthalpy is maximum. The slip is normalized by the partial dislocation Burgers vector a0/sqrt(6). The slip is measured from an ideal fault-free structure. At a value of 1.0, an intrinsic stacking fault is formed. Therefore 'unstable-slip-fraction' must be between 1.0 and 2.0."
+  }
+
+  "prototype-label" {
+    "type"         "string"
+    "has-unit"     false
+    "extent"       []
+    "required"     true
+    "description"  "Prototype label (not including an enumeration suffix) as defined by the AFLOW standard (e.g. 'A_tI4_141_a') for the structure. It is expected that the alphabetically lowest of all equivalent labels is chosen."
+  }
+
+  "stoichiometric-species" {
+    "type"         "string"
+    "has-unit"     false
+    "extent"       [":"]
+    "required"     true
+    "description"  "Element symbols corresponding to the atom types in the stoichiometric formula which appears at the start of the prototype label (e.g. ['Mo','S'] for the AB2 stoichiometric formula, means that the 'A' atom is 'Mo' and the 'B' atom is 'S' for the MoS_2 structure)."
+  }
+
+  "a" {
+    "type"         "float"
+    "has-unit"     true
+    "extent"       []
+    "required"     true
+    "description"  "The equilibrium 'a' lattice constant of the crystal structure as defined by the AFLOW standard. Relative values of other lattice parameters (if present) are given in the 'parameter-values' key."
+  }
+
+  "parameter-names" {
+    "type"         "string"
+    "has-unit"     false
+    "extent"       [":"]
+    "required"     false
+    "description"  "Names of the parameters other than 'a', if present, corresponding to this AFLOW prototype. These can include lattice parameters from the set {'b/a','c/a','alpha','beta','gamma'} (for the conventional crystal structure defined by lattice parameters a, b, and c and angles alpha, beta, gamma), and coordinates of Wyckoff positions that have a degree of variability labeled as 'x*', 'y*' and 'z*' where the asterisk represents an integer as defined by the AFLOW standard."
+  }
+
+  "parameter-values" {
+    "type"         "float"
+    "has-unit"     false
+    "extent"       [":"]
+    "required"     false
+    "description"  "Equilibrium values for the parameters listed in 'parameter-names'. Note that all parameters are dimensionless."
+  }
+
+  "library-prototype-label" {
+    "type"         "string"
+    "has-unit"     false
+    "extent"       []
+    "required"     false
+    "description"  "The AFLOW library prototype, if any, matching the structure. Prototypes in the AFLOW library are associated with common short names used by the materials community. The library prototype includes an integer enumeration suffix defined by the AFLOW standard when there are multiple parameter values associated with the structure (e.g. 'A_tI4_141_a-001' for 'betaSn'). Because these prototype labels are named according to their original material's conventional chemical formula, they may differ from the 'prototype-label' key, which is expected to be standardized to have the alphabetically lowest possible of all equivalent labels."
+  }
+
+  "short-name" {
+    "type"         "string"
+    "has-unit"     false
+    "extent"       [":"]
+    "required"     false
+    "description"  "Commonly used name associated with the 'library-prototype-label' key according to the AFLOW prototype library (e.g. 'Face-Centered Cubic' or 'Molybdenite')."
+  }
+
+  "coordinates-file" {
+    "type"         "file"
+    "has-unit"     false
+    "extent"       []
+    "required"     false
+    "description"  "A file containing the atomic configuration including information such as the species, x,y,z coordinates of each particle, and periodicity data. This configuration is the primitive unit cell of the crystal according to the cell choice defined in M. J. Mehl et al., Comput. Mater. Sci. 136, S1 (2017)."
+  }
+
+  "coordinates-file-conventional" {
+    "type"         "file"
+    "has-unit"     false
+    "extent"       []
+    "required"     false
+    "description"  "A file containing the atomic configuration including information such as the species, x,y,z coordinates of each particle, and periodicity data. This configuration is the conventional unit cell of the crystal according to the cell choice defined in M. J. Mehl et al., Comput. Mater. Sci. 136, S1 (2017)."
+  }
+
+  "crystal-genome-source-structure-id" {
+    "type"         "string"
+    "has-unit"     false
+    "extent"       [":",":"]
+    "required"     false
+    "description"  "The identifiers (ID) of the Crystal Genome (CG) structures for which the property (test result and instance) containing this key was computed. Each element is the KIM ID of an OpenKIM Reference Data item that served as the initial configuration before it was relaxed or equilibrated with an interatomic model. Each row corresponds to a structure in the test, i.e. a test computing a property of a single crystal will only have one row, while something like a transformation between two pre-determined crystals would have two rows, and so on. Within each row, there may be multiple columns in the case when multiple initial structures converged to a single final structure during this test or one of its upstream dependencies. Because KIM Property values must be regular arrays, rows will be padded with empty strings to match the longest row."
+  }
+
+  "cell-cauchy-stress" {
+    "type"         "float"
+    "has-unit"     true
+    "extent"       [6]
+    "required"     true
+    "description"  "The [xx,yy,zz,yz,xz,xy] components of the prescribed symmetric Cauchy stress tensor. The numerical value of the stress tensor of a test result or reference data may be different due to tolerance, and can be checked by inspecting the output files of the test or the reference data description. The components should be expressed in the same coordinate system as the structure specified by prototype-label and parameter-values, with the orientation of lattice vectors defined in M. J. Mehl et al., Comput. Mater. Sci. 136, S1 (2017)."
+  }
+}

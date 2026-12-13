@@ -1,0 +1,16 @@
+{
+    "property" {
+        "property-id" "tag:staff@noreply.openkim.org,2026-12-12:property/intrinsic-stacking-fault-relaxed-enthalpy-fcc-crystal"
+        "display-name" "Relaxed intrinsic stacking fault enthalpy for a monoatomic fcc crystal at zero temperature and a given pressure"
+    },
+
+    "comparison-keys" [
+        {"key" "a", "units" "angstrom", "display-name" "a lattice constant"}
+        {"key" "intrinsic-stacking-fault-enthalpy", "units" "eV/angstrom^2", "display-name" "Intrinsic stacking fault enthalpy"}
+    ],
+
+    "match-keys" [
+        {"key" "stoichiometric-species", "display-name" "Stoichiometric species"}
+        {"key" "cell-cauchy-stress", "units" "GPa", "display-name" "The [xx,yy,zz,yz,xz,xy] components of the prescribed symmetric Cauchy stress tensor"}
+    ]
+}
